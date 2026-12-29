@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣捷運圖鑑</title>
+<meta name="claude:search" content="台灣各捷運與輕軌的互動路線圖。點選車站可看進出人次、出口、站距、行駛時間、首末班車與每小時班次，另有排行榜、兩站距離試算、路線與列車資料。藍白配色的示意路線圖。Taiwan metro map, station guide, ridership ranking, rolling stock.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10161d);--ink:light-dark(#14202b,#eef3f8);--mute:light-dark(#586674,#a3b1bf);--line:light-dark(#d9e0e7,#2c3844);--soft:light-dark(#eef3f8,#1a232d);--hero:light-dark(#00509e,#0b3a6b);--a:light-dark(#00509e,#7db8f2);--in:light-dark(#0a5bb5,#4a93e0);--out:light-dark(#d9660a,#cf6a1c);--exit:#ffd400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.w{max-width:1400px;margin:auto;padding-inline:max(16px,2vw)}
+header{background:var(--hero);color:#fff}
+header .w{display:flex;flex-wrap:wrap;gap:6px 40px;align-items:end;justify-content:space-between;padding-block:18px 16px}
+h1{font-size:clamp(30px,4vw,42px);line-height:1.08;font-weight:900;margin:0}
+header p{margin:4px 0 0}
+header dl{display:flex;gap:28px;margin:0}header dt{font-size:13px}header dd{margin:0}
+.num,header dd{font:600 26px/1.15 "Barlow Semi Condensed","Noto Sans TC",sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px 9px;min-height:48px;color:var(--ink);text-decoration:none;font-weight:700;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--a);color:var(--a)}
+a{color:var(--a)}:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+h2{font-size:26px;line-height:1.2;margin:24px 0 6px}h3{font-size:18px;line-height:1.3;margin:26px 0 8px}
+.mute,small{color:var(--mute);font-size:14px}small{font-size:13px}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+button{min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer;font-weight:700}
+button[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px;align-items:end}.bar label{font-size:13px;color:var(--mute);flex:1 1 150px;max-width:280px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+#mapv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 28px}
+#box{position:sticky;top:58px;height:calc(100vh - 150px);min-height:480px;background:var(--soft);border-radius:10px;overflow:hidden;touch-action:none}
+#box svg{width:100%;height:100%;display:block;cursor:grab;user-select:none;-webkit-user-select:none}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:44px;padding:0;font-size:20px}
+.st{cursor:pointer}.st circle{fill:var(--bg);stroke:var(--ink);stroke-width:3}.st .hit{fill:transparent;stroke:none}
+.st text{font:500 14px "Noto Sans TC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.st.x circle:not(.hit){stroke-width:4}.st:hover text,.st.on text{font-weight:900}.st.on circle:not(.hit){fill:var(--exit);stroke-width:5}
+.st:focus-visible{outline:none}.st:focus-visible circle:not(.hit){stroke:var(--a);stroke-width:6}
+.pl{fill:none;stroke-width:5;stroke-dasharray:9 7;stroke-linejoin:round}.ps circle:not(.hit){stroke:var(--c);stroke-width:3}.ps text{font-weight:400;font-size:12.5px;fill:var(--mute)}
+#tp{position:absolute;left:10px;bottom:10px}#tp::before{content:'';display:inline-block;width:22px;border-top:4px dashed currentColor;margin-right:8px;vertical-align:4px}
+.pb{border:2px dashed var(--c);color:var(--ink);background:var(--bg);padding:3px 6px}.nb.pj{grid-template-columns:auto minmax(0,1fr) auto}.pj .r{white-space:normal;max-width:14em}
+.sign{background:#1d2329;color:#fff;border-radius:10px;padding:16px 18px}.sign h2{margin:8px 0 0;font-size:32px;font-weight:900}.sign p{margin:2px 0 0;color:#c9d2da;font-size:14px}
+.b{display:inline-block;font:600 15px/1 "Barlow Semi Condensed",sans-serif;padding:5px 8px;border-radius:5px;margin:0 5px 3px 0;white-space:nowrap}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:18px 0 0}.k div{border-top:3px solid var(--ink);padding-top:6px}.k span{display:block;font-size:13px;color:var(--mute)}
+.k .t{border:0;padding:0;margin:6px 0 4px;height:8px}
+.nb{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding-block:9px}
+.nb a,.rk a{font-weight:700;text-decoration:none}
+.r{text-align:right;white-space:nowrap}.n{font:600 18px/1.3 "Barlow Semi Condensed","Noto Sans TC",sans-serif}
+.ch{width:100%;height:170px;display:block}.ch text{font-size:13px;fill:var(--mute)}.lg{display:flex;gap:16px;font-size:13px;margin:0 0 4px}.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;font-size:15px}th{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+.hr{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;align-items:end;height:52px;margin-top:8px}.hr i{background:var(--in);border-radius:2px 2px 0 0;min-height:1px}.hx{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:14px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:start;border-top:1px solid var(--line);padding-block:8px;font-size:15px}.ex b{background:var(--exit);color:#14202b;border-radius:4px;padding:1px 8px;min-width:34px;text-align:center}.ex small{text-align:right}
+.rk{display:grid;grid-template-columns:40px minmax(0,15em) minmax(0,1fr) 130px;gap:2px 14px;align-items:center;border-top:1px solid var(--line);padding-block:9px}
+.t{height:14px;background:var(--soft);border-radius:3px}.t i{display:block;height:100%;background:var(--in);border-radius:3px;min-width:2px}
+.ln{border-top:1px solid var(--line);padding-block:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:8px 28px}.ln .k{margin:0}.ln .k div{border-top-width:1px}
+details{grid-column:1/-1}summary{cursor:pointer;min-height:44px;padding-top:10px;color:var(--a);font-weight:700}
+.go{background:var(--soft);border-radius:10px;padding:18px;margin-top:8px}
+#tip{position:fixed;z-index:20;background:#1d2329;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px;pointer-events:none;max-width:260px;white-space:pre-line}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:20px;font-size:14px;color:var(--mute)}footer p{max-width:75ch;margin:0 0 8px}
+li{margin-bottom:8px}ul{padding-left:1.2em;max-width:80ch}
+@media(max-width:860px){#mapv{grid-template-columns:minmax(0,1fr)}#box{position:relative;top:0;height:62vh;min-height:380px;margin-bottom:18px}.ln{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header dl{gap:20px}.num,header dd{font-size:22px}.rk{grid-template-columns:30px minmax(0,1fr) auto}.rk .t{grid-column:2/-1;grid-row:2}.sign h2{font-size:28px}}
+@media(max-width:1100px) and (min-width:861px){#mapv{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+</style></head><body>
+<header><div class="w"><div><h1>台灣捷運圖鑑</h1><p>點地圖上的車站，看運量、出口、站距與班次。</p></div><dl id="sum"></dl></div></header>
+<nav><div class="w" id="nav"><a href="#map">路線圖</a><a href="#rank">排行榜</a><a href="#trip">兩站距離</a><a href="#lines">路線</a><a href="#trains">列車</a><a href="#new">興建中</a><a href="#about">資料來源</a></div></nav>
+<main class="w" id="main"><p class="mute">載入捷運資料中…</p></main>
+<footer><div class="w"><p>非官方整理，搭車請以各捷運公司公告為準。</p><p id="stamp"></p></div></footer>
+<div id="tip" hidden></div>
+<script type="module">
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`),nf=x=>Math.round(x).toLocaleString('en-US');
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('twmrt.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('twmrt.'+k,JSON.stringify(v))}catch{}}};
+const names=['lines','stations','links','flow','map','trains','meta','plan'],D={};
+try{const a=await Promise.all(names.map(async n=>{const r=await fetch(`data/${n}.json`);if(!r.ok)throw 0;return r.json()}));names.forEach((n,i)=>D[n]=a[i])}
+catch{$('main').innerHTML='<p>資料沒有載入成功，請重新整理頁面。若是直接點開檔案，請改用網頁伺服器開啟。</p>';throw new Error('data')}
+const L=Object.fromEntries(D.lines.map(l=>[l.id,l])),S=Object.fromEntries(D.stations.map(s=>[s.id,s])),of={},code={};
+for(const s of D.stations)for(const[u,c]of s.codes){of[u]=s;code[u]=c}
+const PL=Object.fromEntries(D.plan.lines.map(l=>[l.id,l])),joinOf={};for(const l of D.plan.lines)for(const x of l.st)if(x.j&&of[x.j])(joinOf[of[x.j].id]??=[]).push([l,x]);
+const FY=D.flow.fy,[LY,LM]=D.flow.to.split('-').map(Number),part=LM<12?`${LY} 年為 1${LM>1?'–'+LM:''} 月。`:'';
+const REG={tp:'北北桃',tc:'台中',kh:'高雄'};
+const dark=h=>{const[r,g,b]=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return r*.299+g*.587+b*.114<150};
+const badge=(l,t)=>`<span class="b" style="background:${L[l].color};color:${dark(L[l].color)?'#fff':'#14202b'}">${E(t??L[l].name)}</span>`;
+const pb=(l,t)=>`<span class="b pb" style="--c:${l.color}">${E(t)}</span>`,pn=x=>x.n||x.c,plink=(l,x)=>`<a href="#pl-${l.id}-${x.c}">${E(pn(x))}</a>`;
+const badges=s=>s.codes.map(c=>badge(c[2],c[1])).join('');
+const full=l=>(l.op.startsWith('台北')||l.op.startsWith('新北')?'':l.op.slice(0,2))+l.name;
+const link=s=>`<a href="#st-${s.id}">${E(s.name)}</a>`;
+const mins=s=>s==null?'—':s<60?`${s} 秒`:`${Math.floor(s/60)} 分${s%60?` ${s%60} 秒`:''}`;
+const exN=s=>(s.exits||[]).reduce((n,g)=>n+g.rows.length,0);
+const date=d=>d.replaceAll('-','/');
+const opt=(v,t,s)=>`<option value="${E(v)}"${v==s?' selected':''}>${E(t)}</option>`;
+const lopts=s=>D.lines.map(l=>opt(l.id,full(l),s)).join('');
+$('stamp').textContent='資料整理：'+D.meta.updated;
+$('sum').innerHTML=[['路線',D.lines.length+' 條'],['車站',D.stations.length+' 站'],['營運里程',nf(D.lines.reduce((a,l)=>a+l.km,0))+' km']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+// ---- 運量排名（同一營運單位內） ----
+const RIDE=D.stations.flatMap(s=>s.ride.map(r=>({s,...r}))).sort((a,b)=>b.avg-a.avg),opRank={};
+for(const r of RIDE){(opRank[r.op]??=[]).push(r.s.id)}
+
+// ---- 圖表 ----
+const tip=$('tip');
+addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');if(!t){tip.hidden=true;return}tip.textContent=t.dataset.t;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,e.clientX-w/2))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'});
+const wan=v=>v>=1e4?+(v/1e4).toFixed(1)+' 萬':nf(v);
+function years(svg,y){const W=svg.clientWidth,H=170,k=Object.keys(y),mx=Math.max(...Object.values(y)),b=W/k.length;
+ svg.innerHTML=k.map((a,i)=>{const h=y[a]/mx*(H-50),x=i*b+b*.16,w=b*.68;return `<g data-t="${a} 年${a==LY&&LM<12?`（1–${LM} 月）`:''}\n平均每日 ${nf(y[a])} 人次"><rect x="${i*b}" width="${b}" height="${H}" fill="transparent"/><path d="M${x} ${H-22}v${-h+4}q0-4 4-4h${w-8}q4 0 4 4v${h-4}z" fill="var(--in)"/><text x="${i*b+b/2}" y="${H-5}" text-anchor="middle">${W<430?"'"+a.slice(2):a}</text>${y[a]==mx||i==k.length-1||a=='2021'?`<text x="${i*b+b/2}" y="${H-28-h}" text-anchor="middle">${wan(y[a])}</text>`:''}</g>`}).join('')+`<path d="M0 ${H-22}H${W}" stroke="var(--line)"/>`}
+function hours(svg,p){const W=svg.clientWidth,H=170,idx=[...Array(20)].map((_,i)=>(i+5)%24),mx=Math.max(...p.flat(),1),x=i=>8+i*(W-16)/19,y=v=>H-22-v/mx*(H-44),
+ ln=a=>idx.map((h,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(a[h]).toFixed(1)).join('');
+ svg.innerHTML=`<path d="M0 ${H-22}H${W}M0 ${y(mx)}H${W}" stroke="var(--line)"/><text x="0" y="${y(mx)-6}">每小時 ${nf(mx)} 人次</text>${['in','out'].map((c,i)=>`<path d="${ln(p[i])}" fill="none" stroke="var(--${c})" stroke-width="2"/>`).join('')}`+
+ idx.map((h,i)=>`<rect data-t="${h} 時\n進站 ${nf(p[0][h])}\n出站 ${nf(p[1][h])}" x="${x(i)-(W-16)/38}" width="${(W-16)/19}" height="${H-20}" fill="transparent"/>${i%3==1?`<text x="${x(i)}" y="${H-5}" text-anchor="middle">${h} 時</text>`:''}`).join('')}
+let charts=[];const ro=new ResizeObserver(()=>charts.forEach(f=>f()));
+const chart=(id,f)=>{const s=$(id);if(!s)return;const g=()=>s.isConnected&&s.clientWidth&&f(s);charts.push(g);ro.observe(s);g()};
+
+// ---- 路線圖 ----
+let showP=LS.get('plan',1),reg=LS.get('reg','tp'),view={},cur=null,home={};const U=58;
+const LAB={n:[0,-14,'middle'],s:[0,25,'middle'],e:[13,5,'start'],w:[-13,5,'end'],ne:[9,-9,'start'],nw:[-9,-9,'end'],se:[9,20,'start'],sw:[-9,20,'end']};
+function smooth(p){p=p.map(([x,y])=>[x*U,y*U]);let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const[a,b,c]=[p[i-1],p[i],p[i+1]],q=(m,n)=>{const l=Math.hypot(n[0]-m[0],n[1]-m[1])||1,k=Math.min(14,l/2)/l;return[m[0]+(n[0]-m[0])*k,m[1]+(n[1]-m[1])*k]};d+=`L${q(b,a)}Q${b} ${q(b,c)}`}return d+`L${p.at(-1)}`}
+function drawMap(){const m=D.map[reg],P=m.m,pl=showP?D.plan.lines.filter(l=>l.r==reg):[],ps=pl.flatMap(l=>l.st),xs=P.map(p=>p[1]*U).concat(ps.map(p=>p.x*U)),ys=P.map(p=>p[2]*U).concat(ps.map(p=>p.y*U));home={x:Math.min(...xs)-110,y:Math.min(...ys)-50,w:Math.max(...xs)-Math.min(...xs)+220,h:Math.max(...ys)-Math.min(...ys)+100};
+ const order=['K','V','LB','A','C','Y','O','G','BL','R','BR','KO','KR','TG'].filter(i=>m.l[i]);
+ $('box').innerHTML=`<svg role="group" aria-label="${REG[reg]}捷運示意路線圖"><g>${pl.map(l=>l.p.map(p=>`<path d="${smooth(p)}" class="pl" stroke="${l.color}"/>`).join('')).join('')}${order.map(i=>m.l[i].map(p=>`<path d="${smooth(p)}" fill="none" stroke="${L[i].color}" stroke-width="${['V','K','C'].includes(i)?6:9}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')).join('')}
+ ${m.x.map(([a,b])=>`<path d="M${a[0]*U} ${a[1]*U}L${b[0]*U} ${b[1]*U}" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>`).join('')}
+ ${P.map(([u,x,y,d])=>{const s=of[u],t=LAB[d]||[],big=s.codes.length>1;return `<g class="st${big?' x':''}" data-s="${s.id}" transform="translate(${x*U} ${y*U})"${d?` tabindex="0" role="button" aria-label="${E(s.name)}"`:''}><circle class="hit" r="20"/><circle r="${big?9:6.5}"/>${d?`<text x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}">${E(s.name)}</text>`:''}</g>`}).join('')}${pl.map(l=>l.st.filter(x=>!x.j).map(x=>{const t=LAB[x.d]||[];return `<g class="st ps" data-s="pl-${l.id}-${x.c}" style="--c:${l.color}" transform="translate(${x.x*U} ${x.y*U})"${x.d?` tabindex="0" role="button" aria-label="興建中 ${E(l.name)} ${E(pn(x))}"`:''}>${x.d?'<circle class="hit" r="18"/>':''}<circle r="5.5"/>${x.d?`<text x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}">${E(pn(x))}</text>`:''}</g>`}).join('')).join('')}</g></svg><button id="tp" aria-pressed="${!!showP}">興建中路線</button><div class="zoom"><button data-z="1.4" aria-label="放大">＋</button><button data-z=".7" aria-label="縮小">－</button><button data-z="0" aria-label="看全圖">⤢</button></div>`;
+ mark()}
+const svg=()=>$('box')?.firstElementChild;
+function apply(){const s=svg();if(!s)return;const b=$('box').getBoundingClientRect(),a=b.width/b.height,min=260,max=Math.max(home.w,home.h*a)*1.15;view.w=Math.min(max,Math.max(min,view.w));view.h=view.w/a;view.cx=Math.min(home.x+home.w,Math.max(home.x,view.cx));view.cy=Math.min(home.y+home.h,Math.max(home.y,view.cy));s.setAttribute('viewBox',`${view.cx-view.w/2} ${view.cy-view.h/2} ${view.w} ${view.h}`)}
+function fit(){const b=$('box').getBoundingClientRect();view={cx:home.x+home.w/2,cy:home.y+home.h/2,w:Math.max(home.w,home.h*b.width/b.height)};apply()}
+function focusOn(id,w){const q=pst(id),p=q?[0,q[1].x,q[1].y]:D.map[reg].m.find(p=>p[3]&&of[p[0]].id==id);if(!p)return;view.cx=p[1]*U;view.cy=p[2]*U;if(w)view.w=w;apply()}
+function mark(){document.querySelectorAll('.st').forEach(g=>g.classList.toggle('on',g.dataset.s==cur))}
+function bindMap(){const b=$('box'),pts=new Map();let moved=0,last=0,lost=null;
+ const at=(e,k)=>{const r=b.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5,ow=view.w,oh=view.h;view.w*=k;const x=view.cx+fx*ow,y=view.cy+fy*oh;apply();view.cx=x-fx*view.w;view.cy=y-fy*view.h;apply()};
+ b.addEventListener('wheel',e=>{e.preventDefault();at(e,Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.004))},{passive:false});
+ b.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pts.set(e.pointerId,e);if(pts.size==1){moved=0;lost=e.target.closest('.st')}last=0});
+ b.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const r=b.getBoundingClientRect();
+  if(pts.size==1){const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){view.cx-=dx/r.width*view.w;view.cy-=dy/r.height*view.h;apply();try{b.setPointerCapture(e.pointerId)}catch{}}pts.set(e.pointerId,e)}
+  else{pts.set(e.pointerId,e);const[p,q]=[...pts.values()],d=Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY);if(last)at({clientX:(p.clientX+q.clientX)/2,clientY:(p.clientY+q.clientY)/2},last/d);last=d;moved=99}});
+ const up=e=>{if(pts.delete(e.pointerId)&&!pts.size&&moved<=6&&e.type=='pointerup'&&lost)pick(lost.dataset.s);last=0};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);
+ b.addEventListener('keydown',e=>{const g=e.target.closest('.st');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();pick(g.dataset.s)}});
+ b.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(!z)return;+z.dataset.z?(view.w/=+z.dataset.z,apply()):fit()})}
+let picked=0;
+const pick=id=>{picked=1;const h=id.startsWith('pl-')?id:'st-'+id;if(location.hash=='#'+h)show(id);else location.hash=h};
+const pst=id=>{const m=/^pl-(\w+)-(\w+)$/.exec(id||''),l=m&&PL[m[1]],x=l&&l.st.find(x=>x.c==m[2]);return x?[l,x]:null};
+
+// ---- 車站 ----
+let dayType='hw';const LR=['V','K','C'];
+const bar=l=>l.prog==null?'':`<div class="t" role="img" aria-label="工程進度 ${l.prog}%"><i style="width:${l.prog}%"></i></div>`;
+const facts=l=>`<div class="k"><div><span>預計</span><b>${E(l.due)}</b></div><div><span>工程進度</span><b class="num">${l.prog==null?'查無':l.prog+'%'}</b>${bar(l)}<span>${l.prog==null?'':l.asof+' 查得'}</span></div><div><span>長度</span><b class="num">${l.km==null?'查無':l.km+' km'}</b></div><div><span>車站</span><b class="num">${l.n} 站</b></div></div>`;
+const srcs=l=>`<small>來源：${l.src.map(([t,u])=>`<a href="${E(u)}">${E(t)}</a>`).join('、')}</small>`;
+const plist=l=>l.st.map(x=>`<div class="nb pj">${pb(l,x.c)}<span>${plink(l,x)}${x.w?`<br><small>${E(x.w)}</small>`:''}</span><span class="r mute">${E([x.t,x.due].filter(Boolean).join('　'))}</span></div>`).join('');
+function done(){if(picked&&innerWidth<=860)$('panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});picked=0}
+function showPlan(id){const[l,x]=pst(id),s=x.j&&of[x.j];cur=id;mark();charts=[];
+ $('panel').innerHTML=`<div class="sign">${pb(l,x.c)}<h2>${E(x.n||x.c)}</h2><p>興建中　${E(l.name)}${x.n?'':'　站名未定'}</p><p>${E([x.w,x.t].filter(Boolean).join('　'))}</p></div>${x.due?`<p>這一站預計 <b>${E(x.due)}</b>${/年/.test(x.due)?'':' 年'}完工或通車。</p>`:''}${s?`<p>和現有的 ${link(s)} 站轉乘或相鄰。</p>`:''}<h3>${E(l.name)}</h3><p>${E(l.start)}。${E(l.note)}</p>${facts(l)}<h3>全線車站</h3>${plist(l)}${srcs(l)}`;done()}
+function newView(){$('main').innerHTML=`<h2>興建中</h2><p class="mute">依預計完工先後排列。完工後還要經過初勘、履勘才會通車，時程可能再變。資料整理：${E(D.plan.updated)}</p>`+D.plan.lines.map(l=>`<article class="ln"><div><h3 style="margin:0 0 6px">${pb(l,l.name)}</h3><span class="mute">${E(l.op)}　${E(l.start)}</span><p style="margin:6px 0">${E(l.note)}</p>${srcs(l)}</div>${facts(l)}<details><summary>各站位置</summary>${plist(l)}</details></article>`).join('')}
+function show(id){if(pst(id))return showPlan(id);const s=S[id];cur=id;mark();const f=D.flow.st[id],nb=D.links.filter(l=>of[l[1]]==s||of[l[2]]==s),first=s.codes.map(c=>c[3]).sort()[0];
+ const total=s.ride.reduce((a,r)=>a+r.avg,0);
+ $('panel').innerHTML=`<div class="sign">${badges(s)}<h2>${E(s.name)}</h2><p>${E(s.en)}</p><p>${E([s.addr||s.town,first?date(first)+' 啟用':''].filter(Boolean).join('　'))}</p></div>
+ <div class="k">${s.ride.map(r=>`<div><span>${E(r.op)}　平均每日進出</span><b class="num">${nf(r.avg)}</b><span>${E(r.p)}，第 ${opRank[r.op].indexOf(id)+1} 名／共 ${opRank[r.op].length} 站</span>${r.n?`<span>${E(r.n)}</span>`:''}</div>`).join('')||'<div><span>平均每日進出</span><b class="num">未公布</b><span>查無各站運量</span></div>'}
+ ${(s.exits||[]).map(g=>`<div><span>${E(g.op)}　出口</span><b class="num">${g.rows.length} 個</b><span>${g.rows.filter(x=>x[4]).length} 個有電梯</span></div>`).join('')||`<div><span>出口</span><b class="num">${s.codes.every(c=>LR.includes(c[2]))?'未列出':'待補'}</b><span>${s.codes.every(c=>LR.includes(c[2]))?'輕軌官網的車站頁沒有列出口':'查無公開的出口資料'}</span></div>`}
+ ${f?`<div><span>單日最高進出</span><b class="num">${nf(f.top[1])}</b><span>${date(f.top[0])}（${D.flow.months[0].slice(0,4)} 年起）</span></div>`:''}</div>
+ <h3>到隔壁站</h3>${nb.map(l=>{const o=of[l[1]]==s,t=of[l[o?2:1]],sec=o?l[4]:l[5];return `<div class="nb">${badge(l[0],code[l[o?2:1]])}${link(t)}<span class="r n">${l[8]?'約 ':''}${l[3].toFixed(2)} km</span><span class="r n">${mins(sec)}</span></div>`}).join('')}<small>${nb.some(l=>l[7]!='o')?'部分路線的行駛時間來自以分鐘為單位的時刻表，可能含停靠時間。':'行駛時間不含停靠。'}${nb.some(l=>l[8])?'標「約」的站距以座標直線距離估算。':''}</small>
+ ${f?`${Object.keys(f.y).length>1?'<h3>歷年平均每日進出人次</h3><svg class="ch" id="cy" role="img" aria-label="歷年平均每日進出人次長條圖"></svg>'+(part?`<small>${part}</small>`:''):''}
+ <h3>一天的人潮</h3><div class="seg" style="margin-bottom:8px"><button data-d="hw" aria-pressed="${dayType=='hw'}">工作日</button><button data-d="hh" aria-pressed="${dayType=='hh'}">放假日</button></div><p class="lg"><span><i style="background:var(--in)"></i>進站</span><span><i style="background:var(--out)"></i>出站</span></p><svg class="ch" id="chh" role="img" aria-label="各小時進出站人次折線圖"></svg><small>${f.b} 年平均。出站依旅客的進站時刻歸類。</small>`:''}
+ <h3>首末班車與班次</h3>${s.svc.map(v=>`<div style="border-top:1px solid var(--line);padding-top:10px">${badge(v.line)}<b>${E(v.to)}</b><div class="scroll"><table><tr><th></th><th>首班</th><th>末班</th><th>每日班次</th></tr><tr><td>平日</td>${v.wd.map(x=>`<td class="n">${x}</td>`).join('')}</tr>${v.we?`<tr><td>週日</td>${v.we.map(x=>`<td class="n">${x}</td>`).join('')}</tr>`:''}</table></div><div class="hr">${v.h.map((n,i)=>`<i data-t="平日 ${(i+5)%24} 時\n${n} 班" style="height:${n/Math.max(...v.h)*100}%"></i>`).join('')}</div><div class="hx"><span>5 時</span><span>平日每小時班次，最多 ${Math.max(...v.h)} 班</span><span>24 時</span></div></div>`).join('')}${s.svc.some(v=>L[v.line].est)?`<small>${[...new Set(s.svc.filter(v=>L[v.line].est).map(v=>L[v.line].name))].join('、')}沒有完整的逐班時刻表，班次依公告班距推估。</small>`:''}
+ ${(s.exits||[]).map(g=>`<h3>${s.exits.length>1?E(g.op)+'　':''}出口</h3>${g.rows.map(x=>`<div class="ex"><b>${E(x[0])}</b><span>${E(x[1]||'')}</span><small>${[x[4]?'電梯':'',x[3]?'電扶梯'+({up:'（上）',down:'（下）',both:'（上下）'}[x[3]]||''):'',x[2]?'樓梯':''].filter(Boolean).join('、')}</small></div>`).join('')}${g.src?`<small>來源：<a href="${E(g.src)}">${E(g.op)}官網車站頁</a>${g.op=='高雄捷運'?'，官網只標電梯與電扶梯':''}</small>`:''}`).join('')}
+ ${joinOf[id]?`<h3>興建中的路線</h3>${joinOf[id].map(([l,x])=>`<div class="nb pj">${pb(l,x.c)}<span><a href="#pl-${l.id}-${x.c}">${E(l.name)}</a></span><span class="r">${E(x.due||l.due)}</span></div>`).join('')}`:''}
+ <h3>各路線啟用日</h3>${s.codes.map(c=>`<div>${badge(c[2],c[1])}${E(full(L[c[2]]))}　${date(c[3])}</div>`).join('')}`;
+ charts=[];if(f){chart('cy',v=>years(v,f.y));chart('chh',v=>hours(v,f[dayType]))}
+ done()}
+function mapView(id){id=S[id]||pst(id)?id:cur||'R10';const q=pst(id),want=q?q[0].r:S[id].r;if(q&&!showP){showP=1;if($('box'))drawMap()}const fresh=!$('box');
+ if(fresh){$('main').innerHTML=`<div class="bar"><div class="seg" id="regs">${Object.entries(REG).map(([k,v])=>`<button data-r="${k}">${v}</button>`).join('')}</div><label><input id="find" type="search" list="sl" placeholder="找車站，例如 西門 或 BL11" aria-label="找車站"></label><datalist id="sl">${D.stations.map(s=>`<option value="${E(s.name)} ${s.codes.map(c=>c[1]).join('/')}${s.r=='tp'?'':' '+REG[s.r]}">`).join('')}</datalist></div><div id="mapv"><div id="box"></div><section id="panel" aria-live="polite"></section></div>`;bindMap()}
+ if(fresh||reg!=want){reg=want;LS.set('reg',reg);drawMap();cur=id;fit();focusOn(id,Math.min(home.w,$('box').clientWidth*1.25))}
+ document.querySelectorAll('#regs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==reg));show(id)}
+function find(v){v=v.trim();if(!v)return;const k=v.toLowerCase().replaceAll('臺','台'),lab=s=>`${s.name} ${s.codes.map(c=>c[1]).join('/')}${s.r=='tp'?'':' '+REG[s.r]}`.toLowerCase().replaceAll('臺','台');return D.stations.find(s=>lab(s)==k)||D.stations.find(s=>s.codes.some(c=>c[1].toLowerCase()==k))||D.stations.find(s=>s.name.replaceAll('臺','台')==k)||D.stations.find(s=>lab(s).includes(k)||s.en.toLowerCase().includes(k))}
+
+// ---- 排行榜 ----
+const segs=D.links.filter(l=>!l[8]).map(l=>({n:`${link(of[l[1]])}－${link(of[l[2]])}`,l:[l[0]],v:l[3],r:of[l[1]].r,op:L[l[0]].op,sec:l[4]}));
+const st=(f,o={})=>()=>D.stations.map(s=>({n:link(s),l:s.codes.map(c=>c[2]),v:f(s),r:s.r,op:[...new Set(s.codes.map(c=>L[c[2]].op))],x:o.x?.(s)})).filter(a=>a.v!=null);
+const RK={
+ ride:['平均每日進出人次',()=>RIDE.map(r=>({n:link(r.s),l:r.s.codes.map(c=>c[2]).filter(l=>({環狀線:'Y',三鶯線:'LB',淡海輕軌:'V',安坑輕軌:'K',桃園捷運:'A'}[r.op]||l)==l&&(r.op!='台北捷運'||L[l].op==r.op)),v:r.avg,r:r.s.r,op:{環狀線:'新北捷運',三鶯線:'新北捷運',淡海輕軌:'新北捷運',安坑輕軌:'新北捷運'}[r.op]||r.op,x:r.p})),v=>nf(v),'同一站由不同公司營運時分開計算。各系統公布的期間不同，標在站名下方。台中為出站量乘二的估算值。高雄輕軌沒有公布各站運量。'],
+ grow:[FY+' 年比 2019 年成長',st(s=>{const y=D.flow.st[s.id]?.y;return y?.[2019]&&y[FY]?(y[FY]/y[2019]-1)*100:null},{x:s=>{const y=D.flow.st[s.id]?.y;return y?`${nf(y[2019]||0)} → ${nf(y[FY]||0)}`:''}}),v=>(v>0?'+':'')+v.toFixed(1)+'%','只有台北捷運有逐年各站資料。'],
+ top:['單日最高進出人次',st(s=>D.flow.st[s.id]?.top[1],{x:s=>date(D.flow.st[s.id]?.top[0]||'')}),v=>nf(v),`台北捷運 ${D.flow.months[0].replace('-0',' 年 ').replace('-',' 年 ')} 月至 ${LY} 年 ${LM} 月。`],
+ exit:['出口數',st(s=>exN(s)||null),v=>v+' 個','轉乘站把各公司的出口相加。輕軌官網沒有列出口，不列入。'],
+ far:['站距最長',()=>segs.slice(),v=>v.toFixed(2)+' km','官方累計里程相減。'],
+ near:['站距最短',()=>segs.slice(),v=>v.toFixed(2)+' km','官方累計里程相減。',1],
+ freq:['平日班次最多',st(s=>s.svc.reduce((a,v)=>a+v.wd[2],0)),v=>nf(v)+' 班','各方向從本站開出的班次相加，終點站到站的車不計。文湖線、三鶯線與台中綠線為依班距推估。'],
+ old:['最早啟用',st(s=>+s.codes.map(c=>c[3]).sort()[0].replaceAll('-','')),v=>String(v).replace(/(....)(..)(..)/,'$1/$2/$3'),'以該站最早啟用的路線計算。',1]};
+let rk={k:'ride',op:'',l:'',n:30,rev:0};
+function rankView(){$('main').innerHTML=`<h2>排行榜</h2><div class="seg" id="rks">${Object.entries(RK).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k==rk.k}">${v[0]}</button>`).join('')}</div><div class="bar"><label>營運單位<select id="rk-op">${opt('','全部',rk.op)}${[...new Set(D.lines.map(l=>l.op))].map(o=>opt(o,o,rk.op)).join('')}</select></label><label>路線<select id="rk-l">${opt('','全部',rk.l)}${lopts(rk.l)}</select></label><button id="rev" aria-pressed="${!!rk.rev}">倒過來排</button></div><div id="rl"></div>`;rankRows()}
+function rankRows(){const[t,g,f,note,asc]=RK[rk.k];let a=g().filter(x=>(!rk.op||[x.op].flat().includes(rk.op))&&(!rk.l||x.l.includes(rk.l))).sort((p,q)=>(p.v-q.v)*(!!asc^!!rk.rev?1:-1));const mx=Math.max(...a.map(x=>Math.abs(x.v)),1),old=rk.k=='old';
+ $('rl').innerHTML=`<p class="mute">${E(note)}</p>`+(a.slice(0,rk.n).map((x,i)=>`<div class="rk"><span class="n">${i+1}</span><span>${x.n}<br>${[...new Set(x.l)].map(l=>badge(l)).join('')}${x.x?`<small>${E(x.x)}</small>`:''}</span><span class="t"${old?' style="visibility:hidden"':''}><i style="width:${Math.abs(x.v)/mx*100}%${x.v<0?';background:var(--out)':''}"></i></span><span class="r n">${f(x.v)}</span></div>`).join('')||'<p>這個組合沒有資料，換一條路線試試。</p>')+(a.length>rk.n?`<p><button id="more">再顯示 ${Math.min(50,a.length-rk.n)} 筆</button></p>`:'')}
+
+// ---- 兩站距離 ----
+const G={};const edge=(a,b,o)=>(G[a]??=[]).push({to:b,...o});
+for(const l of D.links){edge(l[1],l[2],{l:l[0],km:l[3],s:l[4],d:l[6]});edge(l[2],l[1],{l:l[0],km:l[3],s:l[5],d:l[6]})}
+for(const s of D.stations)for(const a of s.codes)for(const b of s.codes)if(a!=b)edge(a[0],b[0],{x:1});
+for(const[a,b]of[['BL08','Y17'],['KR6','C3'],['KR13','C24'],['KO9','C32']]){edge(a,b,{x:1});edge(b,a,{x:1})}
+function route(A,B){const d={},prev={},q=new Set();for(const c of A.codes){d[c[0]]=0;q.add(c[0])}
+ while(q.size){let u=null;for(const x of q)if(u==null||d[x]<d[u])u=x;q.delete(u);if(of[u]==B){const p=[];while(prev[u]){p.unshift(prev[u]);u=prev[u].from}return p}
+  for(const e of G[u]||[]){const c=d[u]+(e.x?300:e.s+(e.d||0));if(!(e.to in d)||c<d[e.to]){d[e.to]=c;prev[e.to]={from:u,...e};q.add(e.to)}}}return null}
+let trip=LS.get('trip',{a:'R28',b:'R01'});if(!S[trip.a]||!S[trip.b])trip={a:'R28',b:'R01'};
+const lab=s=>`${s.name}（${s.codes.map(c=>c[1]).join('/')}）`;
+function tripView(){const o=v=>Object.entries(REG).map(([k,n])=>`<optgroup label="${n}">${D.stations.filter(s=>s.r==k).map(s=>opt(s.id,lab(s),v)).join('')}</optgroup>`).join('');
+ $('main').innerHTML=`<h2>兩站距離</h2><p class="mute">算出沿軌道的行駛距離與在車上的時間，優先選總時間短、少轉乘的走法。</p><div class="bar"><label>起點<select id="ta">${o(trip.a)}</select></label><button id="sw">對調</button><label>終點<select id="tb">${o(trip.b)}</select></label></div><div id="tr"></div>`;tripOut()}
+function tripOut(){LS.set('trip',trip);const A=S[trip.a],B=S[trip.b],p=A==B?[]:route(A,B);if(!p){$('tr').innerHTML='<p>這兩站的捷運路網沒有相連，請選同一區域的車站。</p>';return}if(!p.length){$('tr').innerHTML='<p>起點和終點是同一站。</p>';return}
+ const legs=[];for(const e of p){if(e.x){legs.push({x:1,from:e.from,to:e.to});continue}const g=legs.at(-1);if(g&&!g.x&&g.l==e.l){g.km+=e.km;g.s+=e.s+(e.d||0);g.to=e.to;g.n++}else legs.push({l:e.l,km:e.km,s:e.s,from:e.from,to:e.to,n:1})}
+ const r=legs.filter(g=>!g.x),km=r.reduce((a,g)=>a+g.km,0),s=r.reduce((a,g)=>a+g.s,0);
+ $('tr').innerHTML=`<div class="go"><div class="k" style="margin:0"><div><span>行駛距離</span><b class="num">${km.toFixed(2)} km</b></div><div><span>車上時間</span><b class="num">約 ${Math.round(s/60)} 分</b></div><div><span>經過</span><b class="num">${r.reduce((a,g)=>a+g.n,0)} 站</b></div><div><span>轉乘</span><b class="num">${r.length-1} 次</b></div><div><span>平均速度</span><b class="num">${(km/s*3600).toFixed(0)} km/h</b></div></div></div>${r.map(g=>`<div class="nb">${badge(g.l)}<span>${link(of[g.from])} → ${link(of[g.to])}</span><span class="r n">${g.km.toFixed(2)} km</span><span class="r n">${Math.round(g.s/60)} 分</span></div>`).join('')}<small>不含候車與轉乘步行時間。機場捷運以普通車計算。轉乘點以相鄰或同名車站為準。</small>`}
+
+// ---- 路線 ----
+const cumul=(l,p)=>{let c=0;return p.map((u,i)=>{const k=i&&D.links.find(x=>x[0]==l.id&&((x[1]==p[i-1]&&x[2]==u)||(x[2]==p[i-1]&&x[1]==u)));if(k)c+=k[3];return[u,k?k[3]:null,c,k?(k[1]==u?k[5]:k[4]):null,k&&k[8]]})};
+function linesView(){$('main').innerHTML=`<h2>路線</h2><p class="mute">台北捷運 ${FY} 年平均每日 ${nf(D.flow.sys[FY])} 人次，沒有分路線公布；其他系統列出該線的平均每日運量。</p>`+D.lines.map(l=>`<article class="ln"><div><h3 style="margin:0 0 6px">${badge(l.id,full(l))}</h3><span class="mute">${E(l.op)}　${date(l.open)} 首段通車</span></div><div class="k"><div><span>里程（含支線）</span><b class="num">${l.km.toFixed(1)} km</b></div><div><span>車站</span><b class="num">${l.n} 站</b></div><div><span>平日列車班次${l.est?'（推估）':''}</span><b class="num">${nf(l.trips.wd)} 班</b></div><div><span>最忙站單向每小時</span><b class="num">尖峰 ${l.peak} 班</b><span>離峰約 ${l.off} 班</span></div>${l.ride?`<div><span>平均每日運量</span><b class="num">${nf(l.ride)}</b></div>`:''}${l.id=='C'?'<div><span>2025 年運量</span><b class="num">1,334 萬</b></div>':''}</div><details><summary>逐站里程與行駛時間</summary><div class="scroll">${l.paths.map(p=>{const t=cumul(l,p);return `<table style="margin-bottom:18px"><tr><th>站</th><th>距上一站</th><th>累計</th><th>行駛</th></tr>${t.map(([u,k,c,s,q])=>`<tr><td>${badge(l.id,code[u])}${link(of[u])}</td><td class="n">${k==null?'':(q?'約 ':'')+k.toFixed(2)+' km'}</td><td class="n">${c.toFixed(2)} km</td><td class="n">${s?mins(s):''}</td></tr>`).join('')}</table>`}).join('')}</div></details></article>`).join('')}
+
+// ---- 列車 ----
+let ts='service';
+function trainsView(){const a=D.trains.slice().sort((p,q)=>ts=='service'?p.service.localeCompare(q.service):(q[ts]??-1)-(p[ts]??-1)),v=(x,u)=>x==null||x===''?'<span class="mute">查無</span>':`${typeof x=='number'&&x>=1000?nf(x):x}${u||''}`;
+ $('main').innerHTML=`<h2>列車</h2><div class="bar"><label>排序<select id="ts">${[['service','啟用年份，舊到新'],['sets','列車組數，多到少'],['cap','每列載客量，多到少'],['vmax','設計最高速度，快到慢']].map(o=>opt(...o,ts)).join('')}</select></label></div>`+a.map(t=>`<article class="ln"><div>${t.lines.map(l=>badge(l)).join('')}<h3 style="margin:6px 0 2px">${E(t.name)}</h3><span class="mute">${E(t.maker)}・<a href="${E(t.src)}">來源</a>${t.note?'<br>'+E(t.note):''}</span></div><div class="k"><div><span>啟用</span><b class="num">${date(t.service)}</b><span>製造 ${E(t.built||'年份查無')}</span></div><div><span>數量</span><b class="num">${v(t.sets,' 組')}</b><span>${t.cars?t.cars+' 輛':''}</span></div><div><span>每列載客量</span><b class="num">${v(t.cap,' 人')}</b><span>${E(t.form)}</span></div><div><span>設計最高速度</span><b class="num">${v(t.vmax,' km/h')}</b><span>${t.vop&&t.id!='danhai'?'營運 '+t.vop+' km/h':''}</span></div><div><span>車長／車寬</span><b class="num">${v(t.len,' m')}</b><span>${t.wid?'寬 '+t.wid+' m':''}</span></div></div></article>`).join('')}
+
+function aboutView(){const a=(u,t)=>`<a href="${u}">${t}</a>`;$('main').innerHTML=`<h2>資料來源</h2><ul>
+<li>台北捷運各站進出人次：臺北大眾捷運公司 ${a('https://data.gov.tw/dataset/128506','各站分時進出量統計')}，2017 年 1 月至 ${LY} 年 ${LM} 月，經 ${a('https://github.com/Tony-Tseng-941109/taipei-metro-flow','taipei-metro-flow')} 彙整。環狀線交接新北捷運後，這份資料不含在環狀線出站的旅客。</li>
+<li>其他系統各站運量：${a('https://data.gov.tw/dataset/159640','高雄捷運')}、${a('https://data.gov.tw/dataset/175718','臺中捷運')}開放資料，與 ${a('https://www.tymetro.com.tw/tymetro-new/tw/_pages/about/statistics.html','桃園捷運')}、${a('https://www.ntmetro.com.tw/basic/?node=10145','新北捷運')}官網統計，經 ${a('https://github.com/a91453/railway-game-ios','railway-game-ios')} 彙整為每日平均。原值四捨五入後乘二，與官方合計可能差 1 人次。</li>
+<li>高雄輕軌年運量：${a('https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/412/RelFile/74415/532382/df61e249-a9f5-452c-b276-433c0d76e45e.pdf','高雄市政府捷運工程報告')}。</li>
+<li>站間里程：交通部 ${a('https://tdx.transportdata.tw/','TDX 運輸資料流通服務')}，經 ${a('https://github.com/ridemountainpig/tw-metro-typing','tw-metro-typing')} 取得。三鶯線與部分支線取自維基百科路線表。象山到廣慈/奉天宮、輕軌機廠到籬仔內查無公布里程，以兩站直線距離估算，標「約」。</li>
+<li>行駛與停靠時間：臺北捷運公司 ${a('https://data.gov.tw/dataset/128420','相鄰兩站間之行駛時間、停靠站時間')}（2025 年 6 月版）與 TDX。淡海、安坑輕軌沒有公布，以時刻表推算。</li>
+<li>首末班車與班次：TDX 與各公司時刻表，由 ${a('https://github.com/ctyangthu/metro-live','metro-live')} 重建（${date(D.meta.timetable)} 版），本站再統計。</li>
+<li>出口與電梯：臺北捷運官網與 TDX，經 ${a('https://github.com/BillSavart/Taipei_MRT_Escalator_Map','Taipei MRT Escalator Map')}（MIT 授權）整理。北北桃示意圖的版面也取自該專案。</li>
+<li>高雄捷運與台中捷運出口：${a('https://www.krtc.com.tw/Guide/station_guide','高雄捷運')}與${a('https://www.tmrt.com.tw/','台中捷運')}官網的車站頁，2026 年 12 月逐站整理，各站頁面附連結。</li>
+<li>興建中路線：新聞報導、維基百科與房產網站整理，每條線的來源列在「興建中」頁。</li>
+<li>車站啟用日與列車規格：維基百科英文版，各車型附連結。</li></ul>
+<p class="mute">政府開放資料依政府資料開放授權條款第 1 版使用，著作權屬各提供機關。</p>
+<h2>還缺的資料</h2><ul><li>各輕軌的出口數。</li><li>高雄輕軌各站運量。</li><li>安坑輕軌、三鶯線與部分輕軌列車的完整規格。</li></ul>`}
+
+// ---- 切換頁面 ----
+const V={rank:rankView,trip:tripView,lines:linesView,trains:trainsView,about:aboutView,new:newView};
+function go(){const h=location.hash.slice(1),v=V[h]?h:'map';charts=[];document.querySelectorAll('#nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v!='map'){V[v]();scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop))}else{const was=!!$('box');mapView(h.startsWith('st-')?h.slice(3):h.startsWith('pl-')?h:null);if(!was)scrollTo(0,Math.min(scrollY,document.querySelector('nav').offsetTop));else if(cur&&!picked)focusOn(cur)}}
+addEventListener('hashchange',go);addEventListener('resize',()=>$('box')&&apply());
+$('main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.r&&d.r!=reg)pick({tp:'R10',tc:D.stations.find(s=>s.r=='tc'&&s.name=='市政府').id,kh:'KR10'}[d.r]);
+ else if(d.d){dayType=d.d;document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x==b));charts.forEach(f=>f())}
+ else if(d.k){rk={...rk,k:d.k,n:30,rev:0};rankView();$('rks').querySelector(`[data-k=${d.k}]`).focus()}
+ else if(b.id=='tp'){showP=showP?0:1;LS.set('plan',showP);const v={...view};drawMap();view=v;apply();if(!showP&&pst(cur))pick({tp:'R10',tc:D.stations.find(s=>s.r=='tc'&&s.name=='市政府').id,kh:'KR10'}[reg])}
+ else if(b.id=='more'){rk.n+=50;rankRows()}
+ else if(b.id=='rev'){rk.rev^=1;b.setAttribute('aria-pressed',!!rk.rev);rankRows()}
+ else if(b.id=='sw'){trip={a:trip.b,b:trip.a};tripView()}});
+$('main').addEventListener('change',e=>{const i=e.target.id,v=e.target.value;
+ if(i=='find'){const s=find(v);if(s){e.target.value='';pick(s.id);focusOn(s.id)}else e.target.setCustomValidity('')}
+ else if(i=='rk-op'){rk.op=v;rk.n=30;rankRows()}else if(i=='rk-l'){rk.l=v;rk.n=30;rankRows()}
+ else if(i=='ta'){trip.a=v;tripOut()}else if(i=='tb'){trip.b=v;tripOut()}else if(i=='ts'){ts=v;trainsView()}});
+go();
+}
+</script></body></html>
