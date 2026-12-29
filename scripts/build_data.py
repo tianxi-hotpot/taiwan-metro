@@ -7,7 +7,7 @@
   Tony-Tseng-941109/taipei-metro-flow、a91453/railway-game-ios
 需要套件：pandas、pyarrow
 """
-import collections, json, statistics, sys
+import collections, json, re, statistics, sys
 from pathlib import Path
 import pandas as pd
 
@@ -226,7 +226,9 @@ def add(f, lids, op, note=lambda d: ""):
     for n, v in data["riders"].items():
         k = norm(n).removesuffix("站")
         if k not in t: print("運量對不到", f, n); continue
-        RIDE[t[k]].append({"op": op, "avg": v * 2, "p": period, "n": note})
+        r = {"op": op, "avg": v * 2, "p": period, "n": note}
+        if "exits over" in data["measure"]: r["out"] = v           # 來源只有出站
+        RIDE[t[k]].append(r)
 add("krtc_ridership.json", ["KR", "KO"], "高雄捷運")
 add("tymc_ridership.json", ["A"], "桃園捷運")
 add("tmrt_ridership.json", ["TG"], "台中捷運", lambda d: "官方只公布其中幾個月的出站量，這裡以出站量乘二估算" if "exits over" in d["measure"] else "")
@@ -234,6 +236,40 @@ add("ntmc_circular_ridership.json", ["Y"], "環狀線")
 add("ntdlrt_ridership.json", ["V"], "淡海輕軌")
 add("ntalrt_ridership.json", ["K"], "安坑輕軌")
 add("sanying_ridership.json", ["LB"], "三鶯線", lambda d: "通車初期，7、8 月為免費試乘" if "2026-07" in d.get("months", []) else "")
+
+def split_krtc():
+    """高雄捷運：官方的入站、出站檔。和上面的合計逐站核對，對得上才採用。抓不到就沿用上次的。"""
+    period = json.loads((SRC / R / "krtc_ridership.json").read_text(encoding="utf-8"))["period"]
+    year = int(period["from"][:4]); got = {}
+    for way in ("in", "out"):
+        f = SRC / f"kcg/{way}.csv"
+        if not f.exists(): return "沒有官方進出站檔"
+        for enc in ("utf-8-sig", "cp950"):
+            try: t = pd.read_csv(f, encoding=enc, dtype=str); break
+            except UnicodeDecodeError: continue
+        else: return "檔案編碼看不懂"
+        col = next((c for c in t.columns if "年" in c), None)
+        if col is None: return "找不到年份欄"
+        y = t[col].str.extract(r"(\d{2,4})")[0].astype(float)
+        t = t[(y == year) | (y == year - 1911)]
+        if t.empty: return f"沒有 {year} 年"
+        days = 366 if year % 4 == 0 else 365
+        for c in t.columns:
+            m = re.match(r"\s*(RK\d+|OT\d+|[RO]\d+A?)", c)
+            if m and "K" + m[1] in of:
+                n = pd.to_numeric(t[c].str.replace(",", ""), errors="coerce").sum() / days
+                sid = of["K" + m[1]]; got.setdefault(sid, {})[way] = round(n)
+    rides = {sid: r for sid, rs in RIDE.items() for r in rs if r["op"] == "高雄捷運"}
+    wrong = [S[s]["name"] for s, r in rides.items() if set(got.get(s, {})) != {"in", "out"} or abs(sum(got[s].values()) - r["avg"]) > max(4, r["avg"] * .01)]
+    if wrong: return f"和合計對不上，不採用：{wrong[:5]}"
+    for s, r in rides.items(): r.update(got[s])
+    return "採用官方進出站檔"
+print("高雄捷運進出站：", split_krtc())
+if (OUT / "stations.json").exists():
+    for s in json.loads((OUT / "stations.json").read_text(encoding="utf-8")):
+        for r in s["ride"]:
+            for q in RIDE.get(s["id"], []):
+                if "in" in r and "in" not in q and all(q[k] == r[k] for k in ("op", "avg", "p")): q.update({"in": r["in"], "out": r["out"]})
 
 F = SRC / "taipei-metro-flow/app/data"
 t = by_name(["R", "G", "O", "BL", "BR"])
@@ -250,19 +286,19 @@ for n, g in dd.groupby("station", observed=True):
     g = g[g.t > 0]
     if k == "廣慈/奉天宮": g = g[g.date >= "2026-08-30"]
     if g.empty: continue
-    yr = g.groupby("y").t.mean(); mo = g.groupby("m").t.mean(); top = g.loc[g.t.idxmax()]
+    yr = g.groupby("y").t.mean(); yi = g.groupby("y").entries.mean(); mo = g.groupby("m").t.mean(); top = g.loc[g.t.idxmax()]
     sid = t[k]
     y25 = g[g.y == FY]
     base = y25 if len(y25) > 300 else g[g.m == LAST]
-    rec = {"b": int(FY if len(y25) > 300 else LAST[:4]), "y": {int(a): round(b) for a, b in yr.items()}, "m": [round(mo[a]) if a in mo else None for a in months],
-           "in": round(base.entries.mean()), "out": round(base.exits.mean()), "top": [top.date.strftime("%Y-%m-%d"), int(top.t)]}
+    rec = {"b": int(FY if len(y25) > 300 else LAST[:4]), "y": {int(a): round(b) for a, b in yr.items()}, "yi": {int(a): round(b) for a, b in yi.items()}, "m": [round(mo[a]) if a in mo else None for a in months],
+           "in": round(base.entries.mean()), "out": round(base.exits.mean()), "top": [top.date.strftime("%Y-%m-%d"), int(top.t), int(top.entries)]}
     a = avg[(avg.station == n) & (avg.year == (FY if len(y25) > 300 else int(LAST[:4])))]
     for key, typ in (("hw", "工作日"), ("hh", "放假日")):
         q = a[a.day_type == typ].set_index("hour")
         rec[key] = [[round(q.entries.get(h, 0)) for h in range(24)], [round(q.exits.get(h, 0)) for h in range(24)]]
     trtc[sid] = rec
     full = len(y25) > 300
-    RIDE[sid].insert(0, {"op": "台北捷運", "avg": round(base.t.mean()), "p": f"{FY} 年" if full else f"{LAST[:4]}/{int(LAST[5:])}", "n": "" if full or k != "廣慈/奉天宮" else "2026/8/30 通車" + ("，當月免費搭乘" if LAST == "2026-09" else "")})
+    RIDE[sid].insert(0, {"op": "台北捷運", "avg": round(base.t.mean()), "in": rec["in"], "out": rec["out"], "p": f"{FY} 年" if full else f"{LAST[:4]}/{int(LAST[5:])}", "n": "" if full or k != "廣慈/奉天宮" else "2026/8/30 通車" + ("，當月免費搭乘" if LAST == "2026-09" else "")})
 sysd = pd.read_parquet(F / "system_daily.parquet"); sysd["date"] = pd.to_datetime(sysd["date"])
 sy = sysd.groupby(sysd.date.dt.year).entries.mean(); st = sysd.sort_values("entries").tail(10)[::-1]
 

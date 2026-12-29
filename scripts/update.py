@@ -22,6 +22,9 @@ SOURCES = {
     "siriushsu/taiwan-rail-live": ["data/official/trtc_segment_times.csv", "data/krtc.json", "data/tmrt.json", "data/sanying.json", "data/ntalrt.json"],
     "ridemountainpig/tw-metro-typing": [METRO + f + s for f in ("krtc", "klrt", "ntalrt", "ntdlrt", "ntmc", "tmrt", "trtc", "tymc") for s in ("-station.json", "-station-of-line.json")],
 }
+# 官方檔，連不到也不影響其他資料
+OPTIONAL = {"kcg/in.csv": "https://data.kcg.gov.tw/File/DirectDownload/1e595d78-2f73-4edd-9c17-7cce8c2d7ce9",
+            "kcg/out.csv": "https://data.kcg.gov.tw/File/DirectDownload/70cde7b5-5b1d-48da-a27a-b85a6295b710"}
 BUILT = ["lines.json", "stations.json", "links.json", "flow.json", "map.json"]
 
 
@@ -37,6 +40,14 @@ def fetch(job):
             if i == 3:
                 raise SystemExit(f"下載失敗：{repo}/{path}：{e}")
             time.sleep(2 ** i * 2)
+
+
+def fetch_optional(src):
+    for name, url in OPTIONAL.items():
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r: body = r.read()
+            (src / name).parent.mkdir(parents=True, exist_ok=True); (src / name).write_bytes(body)
+        except Exception as e: print("略過", name, type(e).__name__, e); return
 
 
 def check(new):
@@ -67,6 +78,7 @@ def main():
         with concurrent.futures.ThreadPoolExecutor(6) as ex:
             list(ex.map(fetch, jobs))
         print("下載完成，共", len(jobs), "個檔案")
+        fetch_optional(src)
         shutil.copytree(DATA, new)
         run = lambda *a: subprocess.run([sys.executable, *map(str, a)], check=True)
         try:

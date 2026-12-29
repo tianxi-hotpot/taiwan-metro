@@ -43,6 +43,7 @@ button[aria-pressed=true]{background:var(--hero);border-color:var(--hero);color:
 .sign{background:#1d2329;color:#fff;border-radius:10px;padding:16px 18px}.sign h2{margin:8px 0 0;font-size:32px;font-weight:900}.sign p{margin:2px 0 0;color:#c9d2da;font-size:14px}
 .b{display:inline-block;font:600 15px/1 "Barlow Semi Condensed",sans-serif;padding:5px 8px;border-radius:5px;margin:0 5px 3px 0;white-space:nowrap}
 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:18px 0 0}.k div{border-top:3px solid var(--ink);padding-top:6px}.k span{display:block;font-size:13px;color:var(--mute)}
+.k .io{font-size:15px;color:var(--ink)}.io i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .k .t{border:0;padding:0;margin:6px 0 4px;height:8px}
 .nb{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;border-top:1px solid var(--line);padding-block:9px}
 .nb a,.rk a{font-weight:700;text-decoration:none}
@@ -102,8 +103,8 @@ for(const r of RIDE){(opRank[r.op]??=[]).push(r.s.id)}
 const tip=$('tip');
 addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-t]');if(!t){tip.hidden=true;return}tip.textContent=t.dataset.t;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.min(innerWidth-w-8,Math.max(8,e.clientX-w/2))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-14)+'px'});
 const wan=v=>v>=1e4?+(v/1e4).toFixed(1)+' 萬':nf(v);
-function years(svg,y){const W=svg.clientWidth,H=170,k=Object.keys(y),mx=Math.max(...Object.values(y)),b=W/k.length;
- svg.innerHTML=k.map((a,i)=>{const h=y[a]/mx*(H-50),x=i*b+b*.16,w=b*.68;return `<g data-t="${a} 年${a==LY&&LM<12?`（1–${LM} 月）`:''}\n平均每日 ${nf(y[a])} 人次"><rect x="${i*b}" width="${b}" height="${H}" fill="transparent"/><path d="M${x} ${H-22}v${-h+4}q0-4 4-4h${w-8}q4 0 4 4v${h-4}z" fill="var(--in)"/><text x="${i*b+b/2}" y="${H-5}" text-anchor="middle">${W<430?"'"+a.slice(2):a}</text>${y[a]==mx||i==k.length-1||a=='2021'?`<text x="${i*b+b/2}" y="${H-28-h}" text-anchor="middle">${wan(y[a])}</text>`:''}</g>`}).join('')+`<path d="M0 ${H-22}H${W}" stroke="var(--line)"/>`}
+function years(svg,y,yi){const W=svg.clientWidth,H=170,k=Object.keys(y),mx=Math.max(...Object.values(y)),b=W/k.length;
+ svg.innerHTML=k.map((a,i)=>{const h=y[a]/mx*(H-50),x=i*b+b*.16,w=b*.68;return `<g data-t="${a} 年${a==LY&&LM<12?`（1–${LM} 月）`:''}\n平均每日 ${nf(y[a])} 人次\n進站 ${nf(yi[a])}\n出站 ${nf(y[a]-yi[a])}"><rect x="${i*b}" width="${b}" height="${H}" fill="transparent"/><path d="M${x} ${H-22}v${-h+4}q0-4 4-4h${w-8}q4 0 4 4v${h-4}z" fill="var(--in)"/><text x="${i*b+b/2}" y="${H-5}" text-anchor="middle">${W<430?"'"+a.slice(2):a}</text>${y[a]==mx||i==k.length-1||a=='2021'?`<text x="${i*b+b/2}" y="${H-28-h}" text-anchor="middle">${wan(y[a])}</text>`:''}</g>`}).join('')+`<path d="M0 ${H-22}H${W}" stroke="var(--line)"/>`}
 function hours(svg,p){const W=svg.clientWidth,H=170,idx=[...Array(20)].map((_,i)=>(i+5)%24),mx=Math.max(...p.flat(),1),x=i=>8+i*(W-16)/19,y=v=>H-22-v/mx*(H-44),
  ln=a=>idx.map((h,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(a[h]).toFixed(1)).join('');
  svg.innerHTML=`<path d="M0 ${H-22}H${W}M0 ${y(mx)}H${W}" stroke="var(--line)"/><text x="0" y="${y(mx)-6}">每小時 ${nf(mx)} 人次</text>${['in','out'].map((c,i)=>`<path d="${ln(p[i])}" fill="none" stroke="var(--${c})" stroke-width="2"/>`).join('')}`+
@@ -141,6 +142,7 @@ const pick=id=>{picked=1;const h=id.startsWith('pl-')?id:'st-'+id;if(location.ha
 const pst=id=>{const m=/^pl-(\w+)-(\w+)$/.exec(id||''),l=m&&PL[m[1]],x=l&&l.st.find(x=>x.c==m[2]);return x?[l,x]:null};
 
 // ---- 車站 ----
+const io=r=>r.in!=null?`<span class="io"><i style="background:var(--in)"></i>進站 <b>${nf(r.in)}</b></span><span class="io"><i style="background:var(--out)"></i>出站 <b>${nf(r.out)}</b></span>`:r.out!=null?`<span class="io"><i style="background:var(--out)"></i>出站 <b>${nf(r.out)}</b></span><span>來源沒有進站的數字</span>`:`<span>${r.op=='高雄捷運'?'官方有分開公布，這裡還沒取得':'來源只有進出合計，沒有分開'}</span>`;
 let dayType='hw';const LR=['V','K','C'];
 const bar=l=>l.prog==null?'':`<div class="t" role="img" aria-label="工程進度 ${l.prog}%"><i style="width:${l.prog}%"></i></div>`;
 const facts=l=>`<div class="k"><div><span>預計</span><b>${E(l.due)}</b></div><div><span>工程進度</span><b class="num">${l.prog==null?'查無':l.prog+'%'}</b>${bar(l)}<span>${l.prog==null?'':l.asof+' 查得'}</span></div><div><span>長度</span><b class="num">${l.km==null?'查無':l.km+' km'}</b></div><div><span>車站</span><b class="num">${l.n} 站</b></div></div>`;
@@ -153,9 +155,9 @@ function newView(){$('main').innerHTML=`<h2>興建中</h2><p class="mute">依預
 function show(id){if(pst(id))return showPlan(id);const s=S[id];cur=id;mark();const f=D.flow.st[id],nb=D.links.filter(l=>of[l[1]]==s||of[l[2]]==s),first=s.codes.map(c=>c[3]).sort()[0];
  const total=s.ride.reduce((a,r)=>a+r.avg,0);
  $('panel').innerHTML=`<div class="sign">${badges(s)}<h2>${E(s.name)}</h2><p>${E(s.en)}</p><p>${E([s.addr||s.town,first?date(first)+' 啟用':''].filter(Boolean).join('　'))}</p></div>
- <div class="k">${s.ride.map(r=>`<div><span>${E(r.op)}　平均每日進出</span><b class="num">${nf(r.avg)}</b><span>${E(r.p)}，第 ${opRank[r.op].indexOf(id)+1} 名／共 ${opRank[r.op].length} 站</span>${r.n?`<span>${E(r.n)}</span>`:''}</div>`).join('')||'<div><span>平均每日進出</span><b class="num">未公布</b><span>查無各站運量</span></div>'}
+ <div class="k">${s.ride.map(r=>`<div><span>${E(r.op)}　平均每日進出</span><b class="num">${nf(r.avg)}</b>${io(r)}<span>${E(r.p)}，第 ${opRank[r.op].indexOf(id)+1} 名／共 ${opRank[r.op].length} 站</span>${r.n?`<span>${E(r.n)}</span>`:''}</div>`).join('')||'<div><span>平均每日進出</span><b class="num">未公布</b><span>查無各站運量</span></div>'}
  ${(s.exits||[]).map(g=>`<div><span>${E(g.op)}　出口</span><b class="num">${g.rows.length} 個</b><span>${g.rows.filter(x=>x[4]).length} 個有電梯</span></div>`).join('')||`<div><span>出口</span><b class="num">${s.codes.every(c=>LR.includes(c[2]))?'未列出':'待補'}</b><span>${s.codes.every(c=>LR.includes(c[2]))?'輕軌官網的車站頁沒有列出口':'查無公開的出口資料'}</span></div>`}
- ${f?`<div><span>單日最高進出</span><b class="num">${nf(f.top[1])}</b><span>${date(f.top[0])}（${D.flow.months[0].slice(0,4)} 年起）</span></div>`:''}</div>
+ ${f?`<div><span>單日最高進出</span><b class="num">${nf(f.top[1])}</b><span>進站 ${nf(f.top[2])}，出站 ${nf(f.top[1]-f.top[2])}</span><span>${date(f.top[0])}（${D.flow.months[0].slice(0,4)} 年起）</span></div>`:''}</div>
  <h3>到隔壁站</h3>${nb.map(l=>{const o=of[l[1]]==s,t=of[l[o?2:1]],sec=o?l[4]:l[5];return `<div class="nb">${badge(l[0],code[l[o?2:1]])}${link(t)}<span class="r n">${l[8]?'約 ':''}${l[3].toFixed(2)} km</span><span class="r n">${mins(sec)}</span></div>`}).join('')}<small>${nb.some(l=>l[7]!='o')?'部分路線的行駛時間來自以分鐘為單位的時刻表，可能含停靠時間。':'行駛時間不含停靠。'}${nb.some(l=>l[8])?'標「約」的站距以座標直線距離估算。':''}</small>
  ${f?`${Object.keys(f.y).length>1?'<h3>歷年平均每日進出人次</h3><svg class="ch" id="cy" role="img" aria-label="歷年平均每日進出人次長條圖"></svg>'+(part?`<small>${part}</small>`:''):''}
  <h3>一天的人潮</h3><div class="seg" style="margin-bottom:8px"><button data-d="hw" aria-pressed="${dayType=='hw'}">工作日</button><button data-d="hh" aria-pressed="${dayType=='hh'}">放假日</button></div><p class="lg"><span><i style="background:var(--in)"></i>進站</span><span><i style="background:var(--out)"></i>出站</span></p><svg class="ch" id="chh" role="img" aria-label="各小時進出站人次折線圖"></svg><small>${f.b} 年平均。出站依旅客的進站時刻歸類。</small>`:''}
@@ -163,7 +165,7 @@ function show(id){if(pst(id))return showPlan(id);const s=S[id];cur=id;mark();con
  ${(s.exits||[]).map(g=>`<h3>${s.exits.length>1?E(g.op)+'　':''}出口</h3>${g.rows.map(x=>`<div class="ex"><b>${E(x[0])}</b><span>${E(x[1]||'')}</span><small>${[x[4]?'電梯':'',x[3]?'電扶梯'+({up:'（上）',down:'（下）',both:'（上下）'}[x[3]]||''):'',x[2]?'樓梯':''].filter(Boolean).join('、')}</small></div>`).join('')}${g.src?`<small>來源：<a href="${E(g.src)}">${E(g.op)}官網車站頁</a>${g.op=='高雄捷運'?'，官網只標電梯與電扶梯':''}</small>`:''}`).join('')}
  ${joinOf[id]?`<h3>興建中的路線</h3>${joinOf[id].map(([l,x])=>`<div class="nb pj">${pb(l,x.c)}<span><a href="#pl-${l.id}-${x.c}">${E(l.name)}</a></span><span class="r">${E(x.due||l.due)}</span></div>`).join('')}`:''}
  <h3>各路線啟用日</h3>${s.codes.map(c=>`<div>${badge(c[2],c[1])}${E(full(L[c[2]]))}　${date(c[3])}</div>`).join('')}`;
- charts=[];if(f){chart('cy',v=>years(v,f.y));chart('chh',v=>hours(v,f[dayType]))}
+ charts=[];if(f){chart('cy',v=>years(v,f.y,f.yi));chart('chh',v=>hours(v,f[dayType]))}
  done()}
 function mapView(id){id=S[id]||pst(id)?id:cur||'R10';const q=pst(id),want=q?q[0].r:S[id].r;if(q&&!showP){showP=1;if($('box'))drawMap()}const fresh=!$('box');
  if(fresh){$('main').innerHTML=`<div class="bar"><div class="seg" id="regs">${Object.entries(REG).map(([k,v])=>`<button data-r="${k}">${v}</button>`).join('')}</div><label><input id="find" type="search" list="sl" placeholder="找車站，例如 西門 或 BL11" aria-label="找車站"></label><datalist id="sl">${D.stations.map(s=>`<option value="${E(s.name)} ${s.codes.map(c=>c[1]).join('/')}${s.r=='tp'?'':' '+REG[s.r]}">`).join('')}</datalist></div><div id="mapv"><div id="box"></div><section id="panel" aria-live="polite"></section></div>`;bindMap()}
@@ -174,8 +176,12 @@ function find(v){v=v.trim();if(!v)return;const k=v.toLowerCase().replaceAll('臺
 // ---- 排行榜 ----
 const segs=D.links.filter(l=>!l[8]).map(l=>({n:`${link(of[l[1]])}－${link(of[l[2]])}`,l:[l[0]],v:l[3],r:of[l[1]].r,op:L[l[0]].op,sec:l[4]}));
 const st=(f,o={})=>()=>D.stations.map(s=>({n:link(s),l:s.codes.map(c=>c[2]),v:f(s),r:s.r,op:[...new Set(s.codes.map(c=>L[c[2]].op))],x:o.x?.(s)})).filter(a=>a.v!=null);
+const rideRow=r=>({n:link(r.s),l:r.s.codes.map(c=>c[2]).filter(l=>({環狀線:'Y',三鶯線:'LB',淡海輕軌:'V',安坑輕軌:'K',桃園捷運:'A'}[r.op]||l)==l&&(r.op!='台北捷運'||L[l].op==r.op)),v:r.avg,r:r.s.r,op:{環狀線:'新北捷運',三鶯線:'新北捷運',淡海輕軌:'新北捷運',安坑輕軌:'新北捷運'}[r.op]||r.op,x:r.p+(r.in!=null?`　進\u00a0${nf(r.in)}\u00a0\u00a0出\u00a0${nf(r.out)}`:'')});
+const way=k=>RIDE.filter(r=>r[k]!=null).map(r=>({...rideRow(r),v:r[k],x:r.p}));
 const RK={
- ride:['平均每日進出人次',()=>RIDE.map(r=>({n:link(r.s),l:r.s.codes.map(c=>c[2]).filter(l=>({環狀線:'Y',三鶯線:'LB',淡海輕軌:'V',安坑輕軌:'K',桃園捷運:'A'}[r.op]||l)==l&&(r.op!='台北捷運'||L[l].op==r.op)),v:r.avg,r:r.s.r,op:{環狀線:'新北捷運',三鶯線:'新北捷運',淡海輕軌:'新北捷運',安坑輕軌:'新北捷運'}[r.op]||r.op,x:r.p})),v=>nf(v),'同一站由不同公司營運時分開計算。各系統公布的期間不同，標在站名下方。台中為出站量乘二的估算值。高雄輕軌沒有公布各站運量。'],
+ ride:['平均每日進出人次',()=>RIDE.map(rideRow),v=>nf(v),'同一站由不同公司營運時分開計算。各系統公布的期間不同，標在站名下方。台中為出站量乘二的估算值。高雄輕軌沒有公布各站運量。'],
+ in:['平均每日進站',()=>way('in'),v=>nf(v),'只列來源有進站數字的車站。各系統公布的期間不同，標在站名下方。'],
+ out:['平均每日出站',()=>way('out'),v=>nf(v),'只列來源有出站數字的車站。各系統公布的期間不同，標在站名下方。'],
  grow:[FY+' 年比 2019 年成長',st(s=>{const y=D.flow.st[s.id]?.y;return y?.[2019]&&y[FY]?(y[FY]/y[2019]-1)*100:null},{x:s=>{const y=D.flow.st[s.id]?.y;return y?`${nf(y[2019]||0)} → ${nf(y[FY]||0)}`:''}}),v=>(v>0?'+':'')+v.toFixed(1)+'%','只有台北捷運有逐年各站資料。'],
  top:['單日最高進出人次',st(s=>D.flow.st[s.id]?.top[1],{x:s=>date(D.flow.st[s.id]?.top[0]||'')}),v=>nf(v),`台北捷運 ${D.flow.months[0].replace('-0',' 年 ').replace('-',' 年 ')} 月至 ${LY} 年 ${LM} 月。`],
  exit:['出口數',st(s=>exN(s)||null),v=>v+' 個','轉乘站把各公司的出口相加。輕軌官網沒有列出口，不列入。'],
@@ -226,7 +232,7 @@ function aboutView(){const a=(u,t)=>`<a href="${u}">${t}</a>`;$('main').innerHTM
 <li>興建中路線：新聞報導、維基百科與房產網站整理，每條線的來源列在「興建中」頁。</li>
 <li>車站啟用日與列車規格：維基百科英文版，各車型附連結。</li></ul>
 <p class="mute">政府開放資料依政府資料開放授權條款第 1 版使用，著作權屬各提供機關。</p>
-<h2>還缺的資料</h2><ul><li>各輕軌的出口數。</li><li>高雄輕軌各站運量。</li><li>安坑輕軌、三鶯線與部分輕軌列車的完整規格。</li></ul>`}
+<h2>還缺的資料</h2><ul><li>各輕軌的出口數。</li><li>進站與出站分開的數字：目前台北捷運有，台中捷運只有出站。桃園捷運與新北捷運的來源只有合計。</li><li>高雄輕軌各站運量。</li><li>安坑輕軌、三鶯線與部分輕軌列車的完整規格。</li></ul>`}
 
 // ---- 切換頁面 ----
 const V={rank:rankView,trip:tripView,lines:linesView,trains:trainsView,about:aboutView,new:newView};
