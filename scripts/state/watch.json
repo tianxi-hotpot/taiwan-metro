@@ -1,0 +1,972 @@
+{
+ "checked": "2026-12-29",
+ "exits": {
+  "https://www.krtc.com.tw/Guide/station_info?n=O1": {
+   "hit": [
+    "中山大學",
+    "漁人碼頭",
+    "輕軌C14站",
+    "香蕉碼頭",
+    "高雄海關",
+    "鼓山渡輪站",
+    "鼓山郵局",
+    "鼓山魚市場"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "8215766ddb"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O10": {
+   "hit": [
+    "中正公園",
+    "中正高中",
+    "國軍高雄總醫院",
+    "衛武營國家藝術文化中心",
+    "衛武營都會公園",
+    "高雄市農會",
+    "高雄市鳳山行政中心"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sig": "d1a75f30ce"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O11": {
+   "hit": [
+    "忠孝國中",
+    "自治兒童公園",
+    "高雄市議會"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "deb19c327f"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O12": {
+   "hit": [
+    "三民路商圈",
+    "勞工保險局",
+    "曹公國小",
+    "澄瀾砲台",
+    "鳳儀書院",
+    "鳳山國小",
+    "鳳山火車站",
+    "鳳山第一公有市場",
+    "鳳山第二公有市場",
+    "鳳山體育場"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "cfed190c79"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O13": {
+   "hit": [
+    "三民路商圈",
+    "大東文化藝術中心",
+    "鳳山第一公有市場",
+    "鳳山第二公有市場",
+    "鳳山轉運站"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "bd0afbc355"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O14": {
+   "hit": [
+    "中正國小",
+    "瑞竹兒童公園",
+    "陸軍軍官學校",
+    "鳳山國中",
+    "鳳山農會",
+    "鳳山郵局"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "91106e2c11"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O2": {
+   "hit": [
+    "光榮國小",
+    "堀江商場",
+    "忠孝國小",
+    "愛河",
+    "真愛碼頭",
+    "駁二藝術特區",
+    "高雄市立壽山動物園",
+    "高雄市立歷史博物館",
+    "高雄市立電影圖書館",
+    "鹽埕國中",
+    "鹽埕國小"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "8c62a04289"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O4": {
+   "hit": [
+    "六合觀光夜市",
+    "前金區行政中心",
+    "大同國小",
+    "大同醫院",
+    "廉政署南部地區調查組",
+    "愛河",
+    "高雄地方法院"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "9fb0a6e0d6"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O6": {
+   "hit": [
+    "中正三路與民族二路交叉",
+    "五福國中",
+    "信義國小",
+    "新興區行政中心",
+    "新興區衛生所",
+    "財稅行政大樓",
+    "逍遙園",
+    "鼎新公園"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "sig": "8a90cf0bc0"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O7": {
+   "hit": [
+    "五福國中後門",
+    "尚信街",
+    "師大附中",
+    "自來水公園",
+    "高雄市文化中心",
+    "高雄師範大學"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "00836397d4"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O8": {
+   "hit": [
+    "中正一路與福德二路交叉口",
+    "中華市場",
+    "五塊厝公園",
+    "台灣中小企業銀行",
+    "司法新村",
+    "大仁國中",
+    "正言郵局",
+    "輕軌C32站",
+    "關帝廟",
+    "高雄市政府衛生局",
+    "高雄市立中醫醫院"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sig": "2e5d0ae53a"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=O9": {
+   "hit": [
+    "中正公園",
+    "中正國小",
+    "中正壘球場",
+    "中正高中",
+    "法務部行政執行署高雄分署",
+    "苓雅運動中心(東)",
+    "苓雅運動中心(西)",
+    "行政院南部聯合服務中心",
+    "青少年運動公園"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "65d7d70c86"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=OT1": {
+   "hit": [
+    "中興里",
+    "前庄里"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "a50d57a3bf"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R10": {
+   "hit": [
+    "中山橫路",
+    "中山路婚紗區",
+    "中正路婚紗區",
+    "中華電信",
+    "中華電信(光世代廣場)",
+    "六合一路",
+    "六合觀光夜市",
+    "南華觀光夜市",
+    "台灣人壽",
+    "台灣企銀",
+    "喜餅街",
+    "土地銀行",
+    "大同國小",
+    "第一銀行",
+    "華南銀行",
+    "警察局(新興分局)",
+    "高雄二信",
+    "高雄郵局"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11"
+   ],
+   "sig": "ee19817cd5"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R11": {
+   "hit": [
+    "九如二路",
+    "建國二路",
+    "高雄郵局",
+    "高雄願景館"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "f08149f41f"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R12": {
+   "hit": [
+    "三民公園",
+    "三民區行政中心",
+    "三民國中",
+    "十全國小",
+    "土地銀行",
+    "愛河之心",
+    "綏遠二街",
+    "高雄醫學中心",
+    "高雄銀行"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "1103c074e8"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R13": {
+   "hit": [
+    "博愛蕙馨醫院",
+    "博田國際醫院",
+    "大順加油站",
+    "彰化銀行",
+    "明華國中",
+    "自由時報",
+    "輕軌C24站(逆行)",
+    "輕軌C24站(順行)",
+    "高等法院",
+    "龍華國小"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "b6150a1312"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R14": {
+   "hit": [
+    "三民家商",
+    "明誠公園",
+    "漢神巨蛋",
+    "聯上大飯店",
+    "高雄巨蛋"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "sig": "b7e2faeb62"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R15": {
+   "hit": [
+    "博愛公園",
+    "孟子路",
+    "崇德路",
+    "左營國中"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "19de3f0b53"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R16": {
+   "hit": [
+    "台鐵新左營站",
+    "扶輪公園",
+    "蓮池潭遊樂區",
+    "高鐵左營站"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "fc29ebc70d"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R17": {
+   "hit": [
+    "世運主場館",
+    "半屏山",
+    "國軍高雄總醫院左營分院",
+    "左楠路(東)",
+    "煉油廠宿舍",
+    "高雄煉油廠"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "dedec39bf7"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R18": {
+   "hit": [
+    "國光新村",
+    "國光聯合診所",
+    "國光高中(中山附屬中學)",
+    "油廠國小",
+    "油廠教會",
+    "煉油廠宿舍",
+    "高雄煉油廠"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "a3f8f79750"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R19": {
+   "hit": [
+    "園區育樂中心",
+    "宏毅三路",
+    "宏毅新村",
+    "後勁夜市",
+    "後勁農會",
+    "楠梓科技園區"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sig": "dd4c1988d4"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R20": {
+   "hit": [
+    "後勁國中",
+    "後勁活動中心",
+    "高科大(楠梓校區)",
+    "高雄煉油廠"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "6d21cbc16a"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R21": {
+   "hit": [
+    "交通部公路總局",
+    "代天府",
+    "楠梓區公所",
+    "楠梓火車站",
+    "海洋國家公園管理處",
+    "都會公園",
+    "青埔街",
+    "高雄市區監理所",
+    "高雄捐血中心"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "ea44991dda"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R22": {
+   "hit": [
+    "台糖花卉農園",
+    "橋頭新市鎮"
+   ],
+   "nums": [
+    "1"
+   ],
+   "sig": "b1b1d009e7"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R22A": {
+   "hit": [
+    "中山堂",
+    "五分車乘車處",
+    "仕隆國小",
+    "橋頭區農會",
+    "興糖國小"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "51d80aa083"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R23": {
+   "hit": [
+    "R23糖倉會展中心",
+    "台鐵剪票口",
+    "台電服務所",
+    "成功路",
+    "橋燕路",
+    "橋頭區公所",
+    "橋頭國中",
+    "橋頭國小",
+    "橋頭糖廠",
+    "橋頭路",
+    "站前街",
+    "糖北路"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "5f9d7d4b8d"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R24": {
+   "hit": [
+    "中山南路",
+    "劉厝公園",
+    "岡山南路",
+    "崙子頂路",
+    "高醫岡山醫院",
+    "高雄市岡山區和平國小",
+    "高雄市政府文化局岡山文化中心"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "881815e11d"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R3": {
+   "hit": [
+    "中國鋼鐵公司",
+    "中山國中",
+    "二苓國小",
+    "小港高中",
+    "漢民國小",
+    "社教館"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "5482c75d21"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R4": {
+   "hit": [
+    "B區停車場",
+    "C區停車場",
+    "國內線",
+    "國際線",
+    "航警局",
+    "高雄公園",
+    "高雄空中大學"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "sig": "83fc946e69"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R4A": {
+   "hit": [
+    "明正國小",
+    "明正活動中心",
+    "翠亨南路",
+    "高捷公司",
+    "高雄空廚"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "063b1b0de8"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R5": {
+   "hit": [
+    "中崙社區",
+    "五甲",
+    "五福國小",
+    "前鎮區公所",
+    "前鎮國中",
+    "前鎮高中",
+    "勞工局",
+    "地政事務所",
+    "福誠高中",
+    "自強夜市",
+    "鎮安宮",
+    "鎮昌國小",
+    "鳳山區農會"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "bb10666018"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R6": {
+   "hit": [
+    "夢時代購物中心",
+    "慈仁六村",
+    "時代大道",
+    "無障礙之家",
+    "輕軌C3站",
+    "高雄凱旋世貿"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "aa6dc32793"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R7": {
+   "hit": [
+    "前鎮游泳池",
+    "勞工公園",
+    "勞工教育生活中心",
+    "台灣塑膠公司",
+    "獅甲國中",
+    "獅甲國小",
+    "美國在台協會"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sig": "fd96ecc8e7"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R8": {
+   "hit": [
+    "85大樓",
+    "SOGO百貨",
+    "三多三路",
+    "台新銀行",
+    "四維公園",
+    "大遠百百貨",
+    "新光三越百貨",
+    "新光碼頭",
+    "獅甲公園",
+    "生日公園",
+    "苓洲國小",
+    "阮綜合醫院"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "sig": "e168b4d0d4"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=R9": {
+   "hit": [
+    "中央公園",
+    "中央公園商圈",
+    "中華電信(光世代廣場)",
+    "原宿玉竹商圈",
+    "城市光廊",
+    "新堀江商圈",
+    "新興國小",
+    "新興高中"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "23dcc4064d"
+  },
+  "https://www.krtc.com.tw/Guide/station_info?n=RK1": {
+   "hit": [
+    "內政部移民署高雄市第二服務站",
+    "台鐵岡山站"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "19770838a3"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=04daa9f4-d7d2-4099-8b90-a9f77ca7c201": {
+   "hit": [
+    "文心路一段與五權西路二段路口"
+   ],
+   "nums": [],
+   "sig": "3033451f98"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=080ccba5-84e9-4b23-9800-84a68fa614f7": {
+   "hit": [
+    "文心路四段與崇德路二段路口"
+   ],
+   "nums": [],
+   "sig": "1b249c7582"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=0afa3027-e0cd-43a2-902b-c3081efd3b27": {
+   "hit": [
+    "北屯機廠側",
+    "敦富東街",
+    "車站北側",
+    "車站南側"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "fa827adfe5"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=0f61a447-86c5-4bdd-9282-aab066e1acfc": {
+   "hit": [
+    "建國路"
+   ],
+   "nums": [],
+   "sig": "ead8e49f9b"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=17e62fc0-7e3f-42a8-80ce-c597136e6f99": {
+   "hit": [
+    "文心路三段與櫻花路路口"
+   ],
+   "nums": [],
+   "sig": "672bb019ae"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=34b7d9a2-228f-4c84-a969-72a7cfda0a82": {
+   "hit": [
+    "建國路西側",
+    "興華街與自強街口"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "031b2f579c"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=4f85d84b-06d9-40de-a2d3-c9c54f58119a": {
+   "hit": [
+    "文心路三段與河南路二段路口"
+   ],
+   "nums": [],
+   "sig": "d1d0f99f8d"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=52c7f0f6-47b2-4341-bcb8-6485aeab0279": {
+   "hit": [
+    "文心森林公園側",
+    "文心路一段"
+   ],
+   "nums": [],
+   "sig": "148d35269c"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=6b0c61b9-4b22-4332-8483-db4a0828cedc": {
+   "hit": [
+    "連通道至臺鐵新烏日站",
+    "連通道至高鐵",
+    "高鐵一路北側"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3",
+    "12"
+   ],
+   "sig": "6a2f3fb0ef"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=6f55e961-4add-4b24-82ba-d477d47c771a": {
+   "hit": [
+    "文心路一段與大業路路口"
+   ],
+   "nums": [],
+   "sig": "8ede8494dd"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=82361949-b015-4435-aab6-75166d4b5681": {
+   "hit": [
+    "文心路二段",
+    "臺灣大道二段及文心路二段路口",
+    "近臺中市政府"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "13",
+    "23"
+   ],
+   "sig": "0af2c166c8"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=8cbc2661-c30e-417e-bfe5-69c7fd559f77": {
+   "hit": [
+    "北屯路",
+    "近臺鐵松竹站",
+    "近舊社公園",
+    "連通道至臺鐵松竹站"
+   ],
+   "nums": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sig": "a1b8f92d20"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=9396045b-31bb-4135-96ad-0b5040bd4aeb": {
+   "hit": [
+    "松竹路與敦富路路口"
+   ],
+   "nums": [],
+   "sig": "de55c94377"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=95ea9819-79c6-4069-bee9-80e09f9ceb75": {
+   "hit": [
+    "文心路四段與天津路四段路口"
+   ],
+   "nums": [],
+   "sig": "156c653d53"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=a4c466b9-9cca-4b27-8be1-5734134aa4c8": {
+   "hit": [
+    "建國北路",
+    "近中山醫學大學",
+    "近臺鐵大慶站"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "cd6ef2c5f4"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=c089d378-8398-4d04-9efa-3aeaa73ed5f2": {
+   "hit": [
+    "文心南路與文心南五路一段路口"
+   ],
+   "nums": [],
+   "sig": "d325f81b28"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=d2da6396-1db1-484e-8c4e-9eae063dcf88": {
+   "hit": [
+    "光日路",
+    "建國路",
+    "近烏日國小"
+   ],
+   "nums": [
+    "1",
+    "2"
+   ],
+   "sig": "b0377f3c26"
+  },
+  "https://www.tmrt.com.tw/metro-life/station-information?id=f911489b-497e-45ef-bafa-2876083b8458": {
+   "hit": [
+    "文心路三段與中清路一段路口"
+   ],
+   "nums": [],
+   "sig": "5a8ddc544c"
+  }
+ },
+ "exits_checked": "2026-12-29",
+ "miss": {
+  "train https://en.wikipedia.org/wiki/Ankeng_light_rail": 1,
+  "train https://en.wikipedia.org/wiki/Danhai_LRV": 1,
+  "train https://en.wikipedia.org/wiki/Innovia_APM_256": 1,
+  "train https://en.wikipedia.org/wiki/Kaohsiung_LRT": 1,
+  "train https://en.wikipedia.org/wiki/New_Taipei_Metro_C610": 1,
+  "train https://en.wikipedia.org/wiki/Sanying_line": 1,
+  "train https://en.wikipedia.org/wiki/Siemens_Modular_Metro_(Kaohsiung)": 1,
+  "train https://en.wikipedia.org/wiki/Taichung_MRT_Green_line_EMU": 1,
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_C301": 1,
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_C321": 1,
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_C341": 1,
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_C371": 1,
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_C381": 1,
+  "train https://en.wikipedia.org/wiki/Taoyuan_Metro_1000_series": 1,
+  "train https://en.wikipedia.org/wiki/Taoyuan_Metro_2000_series": 1
+ },
+ "told": {},
+ "wiki": {
+  "line https://en.wikipedia.org/wiki/Blue_line_(Taichung_Metro)": {
+   "Line length": "24.8 kilometres (15.4 mi)",
+   "Planned opening": "2034",
+   "Stations": "20",
+   "Status": "Under construction",
+   "Termini": "Port of Taichung New Jianguo Market"
+  },
+  "line https://en.wikipedia.org/wiki/Circular_line_(Taipei_Metro)": {
+   "Line length": "15.4 km (9.6 mi)",
+   "Opened": "31 January 2020 ; 6 years ago ( 2020-01-31)",
+   "Planned opening": "South and North sections: June 2031 East section: September 2032",
+   "Rolling stock": "C610 Alstom Metropolis (type TBA (built in Taubaté))",
+   "Stations": "14 (Western section)",
+   "Status": "Phase 1: In service South, North, East sections: Under construction",
+   "Termini": "Dapinglin New Taipei Industrial Park",
+   "車站 Y1": "2031",
+   "車站 Y21": "2031",
+   "車站 Y33": "2032"
+  },
+  "line https://en.wikipedia.org/wiki/Danhai_light_rail": {
+   "Line length": "7.3 km (4.5 mi)",
+   "Opened": "23 December 2018 ( 2018-12-23) 21 November 2020 ( 2020-11-21) (Blue Coast Line) 2024 (extension to Tamsui)",
+   "Rolling stock": "Danhai LRV",
+   "Stations": "14",
+   "Status": "In service",
+   "Termini": "Kanding or Tamsui Fisherman's Wharf Hongshulin"
+  },
+  "line https://en.wikipedia.org/wiki/Green_line_(Taoyuan_Metro)": {
+   "Line length": "Main line: 27.8 km (17.3 mi) Zhongli extension: 7.2 km (4.5 mi) Daxi extension: 4.33 km (2.69 mi)",
+   "Planned opening": "1H 2027 (Phase 1A - Kengkou to Arts and Cultural Business District) 2028 (Phase 1B - Arts and Cultural Business District to Jingfu Temple) 2030 (Phase 2 - Jingfu Temple to Jiande Xingfeng) 2032 (Aerotropolis branch to Hengshan) 2034 (Zhongli extension)",
+   "Rolling stock": "Hyundai Rotem (2M)",
+   "Stations": "29",
+   "Status": "Under construction",
+   "Termini": "Jiande Xinfeng Hengshan, Kengkou",
+   "車站 G01": "2030",
+   "車站 G08": "2028",
+   "車站 G11": "2026",
+   "車站 G15": "2026",
+   "車站 G16": "2032",
+   "車站 G30": "2034"
+  },
+  "line https://en.wikipedia.org/wiki/Keelung_Mass_Rapid_Transit": {
+   "Planned opening": "SB34 - SB25: December 2032 SB31 - SB22: December 2034",
+   "Stations": "13 (Phase 1)",
+   "Termini": "Nangang Badu (Phase 1)"
+  },
+  "line https://en.wikipedia.org/wiki/Sanying_line": {
+   "Line length": "14.3 km (8.9 mi)",
+   "Opened": "30 June 2026",
+   "Rolling stock": "Hitachi Rail Italy Driverless Metro",
+   "Stations": "12",
+   "Status": "In service",
+   "Termini": "Dingpu Yingtao Fude",
+   "車站 LB01": "2026",
+   "車站 LB12a": "2034"
+  },
+  "line https://en.wikipedia.org/wiki/Taoyuan_Airport_MRT": {
+   "Line length": "52.0 km (32.3 mi)",
+   "Opened": "2 March 2017 ; 9 years ago ( 2 March 2017)",
+   "Rolling stock": "Commuter: Kawasaki– TRSC 1000 series Express: Kawasaki 2000 series",
+   "Stations": "22",
+   "Status": "In service",
+   "Termini": "Taipei Main Station Laojie River (Commuter) Airport Terminal 2 (Express)",
+   "車站 A14": "2027",
+   "車站 A23": "2028"
+  },
+  "line https://en.wikipedia.org/wiki/Wanda–Zhonghe–Shulin_line": {
+   "Line length": "22.1 km (13.7 mi)",
+   "Planned opening": "LG01 - LG09: June 2027 LG10 - LG21: June 2031",
+   "Rolling stock": "19 Alstom Metropolis",
+   "Stations": "22",
+   "Termini": "Chiang Kai-shek Memorial Hall Juguang, Huilong",
+   "車站 LG01": "2027",
+   "車站 LG08": "2027",
+   "車站 LG10": "2031"
+  },
+  "line https://en.wikipedia.org/wiki/Yellow_line_(Kaohsiung_Metro)": {
+   "Planned opening": "2032–2034 (expected)",
+   "Rolling stock": "25 Stadler Automated EMU",
+   "Stations": "23",
+   "Status": "Under construction",
+   "Termini": "Kaohsiung Cruise Terminal Station & Cianjhen Senior High School Station Lanpu/Dipu"
+  },
+  "train https://en.wikipedia.org/wiki/Taipei_Metro_VAL256": {
+   "Capacity": "114 (20 seated, 94 standing) per car",
+   "Car length": "13.78 m (45.2 ft)",
+   "Constructed": "1985–1993",
+   "Entered service": "28 March 1996 ( 1996-03-28)",
+   "Formation": "2 cars per unit, 2 units per train (Taipei) Single unit, max of 3 cars per unit (Chicago) Single car per train (Jacksonville)",
+   "In service": "1996–present (Taipei) 1993–2018 (Chicago) 1985–1989 (Jacksonville)",
+   "Manufacturers": "Matra, GEC Alsthom",
+   "Maximum speed": "80 km/h (50 mph) (design) 70 km/h (43 mph) (service)",
+   "Number built": "117 carriages",
+   "Number in service": "102 carriages (51 units)",
+   "Width": "2.56 m (8 ft 5 in)"
+  }
+ }
+}
